@@ -22,8 +22,11 @@
    ```bash
    git clone https://github.com/yourusername/smart-learning-platform-12.git
  2. open  the project folder in VS Code.
+    
 3.Run index.html using Live Server extension.
-4.Technologies Used
-     Frontend: HTML5, CSS3, JavaScript
-      Hosting (optional): GitHub Pages
-     Tools: VS Code, Live Server
+
+4.Technologies Used:
+
+     1.Frontend: HTML5, CSS3, JavaScript
+     2.Hosting (optional): GitHub Pages
+    3.Tools: VS Code, Live Server
