@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Education 12th Grade</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="container" id="loginPage">
+    <h1>Smart Education Login</h1>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="loginMsg"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="container" id="dashboard" style="display:none;">
+    <h1>Dashboard</h1>
+    <button class="math" onclick="openCourse('math')">Math</button>
+    <button class="science" onclick="openCourse('science')">Science</button>
+    <button class="english" onclick="openCourse('english')">English</button>
+    <button class="career" onclick="openCareer()">Career Guidance</button>
+    <button class="feedback" onclick="openFeedback()">Feedback</button>
+</div>
+
+<!-- MATH QUIZ -->
+<div class="container course" id="math" style="display:none; background:#e3f2fd; border:2px solid #0288d1;">
+    <h2>Math Quiz (Advanced)</h2>
+    <ul class="quiz">
+        <li>1. Solve: 2x + 3 = 7 <input type="text" id="math1"></li>
+        <li>2. Find derivative of x² + 3x <input type="text" id="math2"></li>
+        <li>3. Solve: sin(30°) = ? <input type="text" id="math3"></li>
+        <li>4. Integral of 2x dx = ? <input type="text" id="math4"></li>
+        <li>5. Find log10 1000 = ? <input type="text" id="math5"></li>
+    </ul>
+    <button onclick="submitQuiz('math')">Submit</button>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<!-- SCIENCE QUIZ -->
+<div class="container course" id="science" style="display:none; background:#e8f5e9; border:2px solid #2e7d32;">
+    <h2>Science Quiz (Advanced)</h2>
+    <ul class="quiz">
+        <li>1. F = ma. What does 'a' represent? <input type="text" id="science1"></li>
+        <li>2. Atomic number of Oxygen? <input type="text" id="science2"></li>
+        <li>3. DNA full form? <input type="text" id="science3"></li>
+        <li>4. Newton's 3rd law example? <input type="text" id="science4"></li>
+        <li>5. Photosynthesis equation? <input type="text" id="science5"></li>
+    </ul>
+    <button onclick="submitQuiz('science')">Submit</button>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<!-- ENGLISH QUIZ -->
+<div class="container course" id="english" style="display:none; background:#fff9c4; border:2px solid #f9a825;">
+    <h2>English Quiz (Advanced)</h2>
+    <ul class="quiz">
+        <li>1. Synonym of "Exuberant"? <input type="text" id="english1"></li>
+        <li>2. Antonym of "Candid"? <input type="text" id="english2"></li>
+        <li>3. Correct sentence: "He go/ goes to school"? <input type="text" id="english3"></li>
+        <li>4. Plural of "Analysis"? <input type="text" id="english4"></li>
+        <li>5. Fill in: "She has been _______ for hours" <input type="text" id="english5"></li>
+    </ul>
+    <button onclick="submitQuiz('english')">Submit</button>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<!-- CAREER GUIDANCE -->
+<div class="container course" id="career" style="display:none; background:#fce4ec; border:2px solid #c2185b;">
+    <h2>Career Guidance</h2>
+    <p>Science → Engineering, Medicine, Research</p>
+    <p>Commerce → CA, Finance, Business</p>
+    <p>Arts → Literature, Psychology, Humanities</p>
+    <p>Vocational Courses → Design, Animation, IT</p>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<!-- FEEDBACK -->
+<div class="container course" id="feedback" style="display:none; background:#e0f7fa; border:2px solid #0288d1;">
+    <h2>Feedback</h2>
+    <textarea id="fb" placeholder="Write your feedback here..." rows="6" style="width:90%; padding:10px; border-radius:10px;"></textarea>
+    <button onclick="submitFeedback()">Submit Feedback</button>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<script>
+function login(){
+    let user = document.getElementById('username').value;
+    let pass = document.getElementById('password').value;
+    if(user==='student' && pass==='1234'){
+        document.getElementById('loginPage').style.display='none';
+        document.getElementById('dashboard').style.display='block';
+    } else {
+        document.getElementById('loginMsg').innerText='Incorrect username/password';
+    }
+}
+
+function openCourse(course){
+    document.getElementById('dashboard').style.display='none';
+    document.getElementById(course).style.display='block';
+}
+
+function openCareer(){
+    document.getElementById('dashboard').style.display='none';
+    document.getElementById('career').style.display='block';
+}
+
+function openFeedback(){
+    document.getElementById('dashboard').style.display='none';
+    document.getElementById('feedback').style.display='block';
+}
+
+function goBack(){
+    document.getElementById('dashboard').style.display='block';
+    ['math','science','english','career','feedback'].forEach(c=>{
+        document.getElementById(c).style.display='none';
+    });
+}
+
+function submitQuiz(course){
+    let score=0;
+    let answers = {};
+    
+    if(course==='math'){
+        answers = {
+            math1:'2',
+            math2:'2x+3',
+            math3:'0.5',
+            math4:'x² + C',
+            math5:'3'
+        };
+    } else if(course==='science'){
+        answers = {
+            science1:'acceleration',
+            science2:'8',
+            science3:'deoxyribonucleic acid',
+            science4:'action-reaction',
+            science5:'6co2+6h2o->c6h12o6+6o2'
+        };
+    } else if(course==='english'){
+        answers = {
+            english1:'enthusiastic',
+            english2:'secretive',
+            english3:'goes',
+            english4:'analyses',
+            english5:'waiting'
+        };
+    }
+
+    for(let key in answers){
+        let input=document.getElementById(key);
+        let val=input.value.trim().toLowerCase();
+        if(val===answers[key].toLowerCase()){
+            input.style.backgroundColor='#c8e6c9'; // green
+            showMessage(input,'Correct!');
+            score++;
+        } else {
+            input.style.backgroundColor='#ffcdd2'; // red
+            showMessage(input,'Incorrect! Correct: '+answers[key]);
+        }
+    }
+    alert('You scored: '+score+' / 5');
+}
+
+function showMessage(input, msg){
+    if(input.nextElementSibling && input.nextElementSibling.classList.contains('msg')) input.nextElementSibling.remove();
+    let div=document.createElement('div');
+    div.classList.add('msg');
+    div.style.fontSize='14px';
+    div.style.color='#000';
+    div.innerText=msg;
+    input.parentNode.appendChild(div);
+}
+
+function submitFeedback(){
+    let fb=document.getElementById('fb').value;
+    if(fb) alert('Thank you for your feedback!');
+    else alert('Please write something.');
+    document.getElementById('fb').value='';
+}
+</script>
+
+</body>
+</html>
