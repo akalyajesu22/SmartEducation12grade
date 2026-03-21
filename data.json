@@ -1,0 +1,26 @@
+{
+  "users": [
+    { "username": "student", "password": "1234" }
+  ],
+  "math": {
+    "math1": "2",
+    "math2": "2x+3",
+    "math3": "0.5",
+    "math4": "x² + c",
+    "math5": "3"
+  },
+  "science": {
+    "science1": "acceleration",
+    "science2": "8",
+    "science3": "deoxyribonucleic acid",
+    "science4": "action-reaction",
+    "science5": "6co2+6h2o->c6h12o6+6o2"
+  },
+  "english": {
+    "english1": "enthusiastic",
+    "english2": "secretive",
+    "english3": "goes",
+    "english4": "analyses",
+    "english5": "waiting"
+  }
+}
